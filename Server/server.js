@@ -3,11 +3,13 @@ import express from 'express';
 import dotenv from "dotenv"
 import connectDb from './config/db.js';
 import todoRoutes from './routes/todoRoutes.js';
+import cors from 'cors';
 
 dotenv.config();
 // app banao
 const app = express();
 app.use(express.json());
+app.use(cors());
 
 
 
