@@ -1,0 +1,25 @@
+// express import
+import express from 'express';
+import dotenv from "dotenv"
+import connectDb from './config/db.js';
+import todoRoutes from './routes/todoRoutes.js';
+
+dotenv.config();
+// app banao
+const app = express();
+app.use(express.json());
+
+
+
+app.use('/api/todos/', todoRoutes);
+
+
+
+// port 5000 par listen
+const port = 5000;
+connectDb();
+app.listen(port, () => {
+    console.log(`Server is running on the port ${port}`);
+});
+
+
