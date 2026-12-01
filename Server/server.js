@@ -18,7 +18,7 @@ app.use('/api/todos/', todoRoutes);
 
 
 // port 5000 par listen
-const port = 5000;
+const port = process.env.PORT || 5000;
 connectDb();
 app.listen(port, () => {
     console.log(`Server is running on the port ${port}`);
