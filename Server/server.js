@@ -20,8 +20,13 @@ app.use('/api/todos/', todoRoutes);
 // port 5000 par listen
 const port = process.env.PORT || 5000;
 connectDb();
+if (!process.env.VERCEL) {
 app.listen(port, () => {
     console.log(`Server is running on the port ${port}`);
 });
+}
+
+export default app;
+
 
 
